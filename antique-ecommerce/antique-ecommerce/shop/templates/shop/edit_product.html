@@ -1,0 +1,80 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Edit Product | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8">
+  <div class="max-w-3xl mx-auto bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-8">
+    <h1 class="text-3xl font-bold text-amber-800 mb-6">✏️ Edit Product</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Name -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Product Name</label>
+        <input type="text" name="name" value="{{ product.name }}" required
+               class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+      </div>
+
+      <!-- Price -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Price (₱)</label>
+        <input type="number" name="price" step="0.01" value="{{ product.price }}" required
+               class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+      </div>
+
+      <!-- Stock -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Stock</label>
+        <input type="number" name="stock" value="{{ product.stock }}" min="0" required
+               class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Select Existing Category</label>
+        <select name="category" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+          <option value="{{ product.category }}" selected>{{ product.category }}</option>
+          {% for cat in categories %}
+            {% if cat != product.category %}
+              <option value="{{ cat }}">{{ cat }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- New Category -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Or Type New Category</label>
+        <input type="text" name="new_category" placeholder="Enter new category name"
+               class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">
+        <p class="text-sm text-gray-500 mt-1">If you type a new category, it will replace the selected one.</p>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Description</label>
+        <textarea name="description" rows="5" required
+                  class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500">{{ product.description }}</textarea>
+      </div>
+
+      <!-- Image -->
+      <div>
+        <label class="block text-amber-700 font-medium mb-2">Product Image</label>
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-32 h-32 object-cover rounded-lg mb-3">
+        {% endif %}
+        <input type="file" name="image" class="block w-full text-gray-700 border border-gray-300 rounded-lg p-2 cursor-pointer">
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-between items-center mt-8">
+        <a href="{% url 'admin_products' %}"
+           class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded-lg shadow-md">⬅ Back</a>
+        <button type="submit"
+                class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded-lg shadow-md">💾 Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

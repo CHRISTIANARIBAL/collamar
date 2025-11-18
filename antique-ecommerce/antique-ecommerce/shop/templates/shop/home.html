@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-amber-100 via-yellow-100 to-pink-100 py-16 px-6">
+  <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-14 text-amber-900 drop-shadow-lg tracking-wide">
+    🏺 Explore Timeless Antiques
+  </h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+    {% for product in products %}
+    <div
+      class="bg-white/90 backdrop-blur-md border border-amber-200 rounded-2xl shadow-md hover:shadow-lg transition-transform hover:-translate-y-1 flex flex-col">
+      
+      <!-- Product Image -->
+<a href="{% url 'product_detail' product.id %}" class="overflow-hidden rounded-t-2xl flex justify-center items-center bg-amber-50">
+  <img src="{{ product.image.url }}" alt="{{ product.name }}"
+    class="w-3/4 h-44 object-contain hover:scale-105 transition-transform duration-300" />
+</a>
+
+
+      <!-- Product Info -->
+      <div class="flex flex-col flex-grow justify-between p-4 text-center">
+        <div>
+          <h2 class="text-lg font-semibold text-amber-900 truncate">{{ product.name }}</h2>
+          <p class="text-sm text-amber-700 italic mb-2">{{ product.category }}</p>
+          <p class="text-lg font-bold text-green-700 mb-3">₱{{ product.price }}</p>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <div class="mt-auto">
+          <a href="{% url 'add_to_cart' product.id %}"
+            class="block w-full bg-gradient-to-r from-amber-700 to-amber-600 text-white font-semibold py-2 rounded-lg shadow hover:from-amber-600 hover:to-amber-500 hover:-translate-y-0.5 transition-all">
+            🛒 Add to Cart
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

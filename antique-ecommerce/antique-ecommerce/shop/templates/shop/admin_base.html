@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Admin Panel | AntiqueHub{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 via-yellow-100 to-amber-200 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-white/80 backdrop-blur-md shadow-lg p-6 flex flex-col justify-between">
+    <div>
+      <h1 class="text-2xl font-extrabold text-amber-800 mb-8 text-center">🏺 AntiqueHubPH</h1>
+      <ul class="space-y-4">
+        <li>
+          <a href="{% url 'admin_dashboard' %}" class="block py-2 px-4 rounded-lg hover:bg-amber-100 text-amber-800 font-semibold transition">Dashboard</a>
+        </li>
+        <li>
+          <a href="{% url 'admin_orders' %}" class="block py-2 px-4 rounded-lg hover:bg-amber-100 text-amber-800 font-semibold transition">Orders</a>
+        </li>
+        <li>
+          <a href="{% url 'admin_products' %}" class="block py-2 px-4 rounded-lg hover:bg-amber-100 text-amber-800 font-semibold transition">Products</a>
+        </li>
+        <li>
+          <a href="{% url 'admin_customers' %}" class="block py-2 px-4 rounded-lg hover:bg-amber-100 text-amber-800 font-semibold transition">Customers</a>
+        </li>
+          <li>
+          <a href="{% url 'admin_categories' %}" class="block py-2 px-4 rounded-lg hover:bg-amber-100 text-amber-800 font-semibold transition">
+      Categories
+          </a>
+  </li>
+      </ul>
+    </div>
+
+    <a href="{% url 'admin_logout' %}"
+       class="block py-2 px-4 mt-6 text-center rounded-lg bg-red-500 hover:bg-red-600 text-white font-semibold transition">
+      Logout
+    </a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 p-10 fade-in">
+    {% block content %}
+    <!-- Child templates insert their main content here -->
+    {% endblock %}
+  </main>
+
+</body>
+</html>

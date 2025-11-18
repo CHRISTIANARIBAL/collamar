@@ -1,0 +1,41 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Manage Customers | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8">
+  <h1 class="text-3xl font-bold text-amber-800 mb-6">👥 Manage Customers</h1>
+
+  <div class="bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-6">
+    <table class="min-w-full table-auto border-collapse">
+      <thead>
+        <tr class="bg-amber-100 text-amber-800 text-left">
+          <th class="p-3">ID</th>
+          <th class="p-3">Username</th>
+          <th class="p-3">Email</th>
+          <th class="p-3">Phone</th>
+          <th class="p-3">Province</th>
+          <th class="p-3">Municipality</th>
+          <th class="p-3">Barangay</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in customers %}
+        <tr class="border-b hover:bg-amber-50 transition">
+          <td class="p-3">{{ user.id }}</td>
+          <td class="p-3 font-semibold">{{ user.username }}</td>
+          <td class="p-3">{{ user.email|default:"—" }}</td>
+          <td class="p-3">{{ user.profile.phone|default:"—" }}</td>
+          <td class="p-3">{{ user.profile.province|default:"—" }}</td>
+          <td class="p-3">{{ user.profile.municipality|default:"—" }}</td>
+          <td class="p-3">{{ user.profile.barangay|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center p-6 text-gray-500">No customers found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-2xl shadow-lg">
+  <h1 class="text-2xl font-bold text-amber-800 mb-6">My Profile</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mb-4 p-3 rounded-lg bg-green-100 text-green-800">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="space-y-4">
+      <!-- Phone -->
+      <div>
+        <label class="block text-gray-700 font-medium">Phone Number</label>
+        <input type="text" name="phone" value="{{ profile.phone }}" maxlength="11"
+               class="w-full border border-gray-300 rounded-lg p-2 focus:ring-amber-500 focus:border-amber-500">
+      </div>
+
+      <!-- Province -->
+      <div>
+        <label class="block text-gray-700 font-medium">Province</label>
+        <select id="province" name="province"
+                class="w-full border border-gray-300 rounded-lg p-2">
+          <option value="">Select Province</option>
+          <option value="Zamboanga del Sur"
+            {% if profile.province == "Zamboanga del Sur" %}selected{% endif %}>
+            Zamboanga del Sur
+          </option>
+        </select>
+      </div>
+
+      <!-- Municipality -->
+      <div>
+        <label class="block text-gray-700 font-medium">Municipality</label>
+        <select id="municipality" name="municipality"
+                class="w-full border border-gray-300 rounded-lg p-2">
+          <option value="{{ profile.municipality }}">
+            {{ profile.municipality|default:"Select Municipality" }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Barangay -->
+      <div>
+        <label class="block text-gray-700 font-medium">Barangay</label>
+        <select id="barangay" name="barangay"
+                class="w-full border border-gray-300 rounded-lg p-2">
+          <option value="{{ profile.barangay }}">
+            {{ profile.barangay|default:"Select Barangay" }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit"
+            class="mt-6 w-full bg-amber-700 hover:bg-amber-800 text-white py-2 px-4 rounded-lg transition-all duration-300">
+      Save Changes
+    </button>
+  </form>
+</div>
+
+<!-- Province → Municipality → Barangay script -->
+<script>
+  const municipalities = {
+    "Zamboanga del Sur": ["Aurora", "Molave", "Pagadian City", "Ramon Magsaysay"]
+  };
+
+  const barangays = {
+    "Aurora": ["Kahayagan", "Monte Alegre", "Commonwealth"],
+    "Molave": ["Simata", "Blancia", "Culo"],
+    "Pagadian City": ["Balangasan", "Sta. Lucia", "San Pedro"],
+    "Ramon Magsaysay": ["Bobongan", "Kanyangan", "Sapa Anding"]
+  };
+
+  const provinceSelect = document.getElementById("province");
+  const municipalitySelect = document.getElementById("municipality");
+  const barangaySelect = document.getElementById("barangay");
+
+  provinceSelect.addEventListener("change", function() {
+    municipalitySelect.innerHTML = '<option value="">Select Municipality</option>';
+    barangaySelect.innerHTML = '<option value="">Select Barangay</option>';
+    const selectedProvince = this.value;
+    if (selectedProvince && municipalities[selectedProvince]) {
+      municipalities[selectedProvince].forEach(muni => {
+        const opt = document.createElement("option");
+        opt.value = muni;
+        opt.textContent = muni;
+        municipalitySelect.appendChild(opt);
+      });
+    }
+  });
+
+  municipalitySelect.addEventListener("change", function() {
+    barangaySelect.innerHTML = '<option value="">Select Barangay</option>';
+    const selectedMunicipality = this.value;
+    if (selectedMunicipality && barangays[selectedMunicipality]) {
+      barangays[selectedMunicipality].forEach(brgy => {
+        const opt = document.createElement("option");
+        opt.value = brgy;
+        opt.textContent = brgy;
+        barangaySelect.appendChild(opt);
+      });
+    }
+  });
+</script>
+{% endblock %}

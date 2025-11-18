@@ -1,0 +1,87 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-8 bg-white rounded-xl shadow-lg mt-10">
+  <h1 class="text-3xl font-bold text-amber-800 mb-8 text-center">Checkout</h1>
+
+  <!-- Order Summary -->
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-3">Order Summary</h2>
+    <div class="border border-gray-200 rounded-lg overflow-hidden">
+      <table class="w-full text-left">
+        <thead class="bg-amber-100">
+          <tr>
+            <th class="py-2 px-4">Product</th>
+            <th class="py-2 px-4 text-center">Quantity</th>
+            <th class="py-2 px-4 text-right">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, item in cart.items %}
+          <tr class="border-b">
+            <td class="py-2 px-4">{{ item.name }}</td>
+            <td class="py-2 px-4 text-center">{{ item.quantity }}</td>
+            <td class="py-2 px-4 text-right">₱{{ item.price|floatformat:2 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr class="bg-amber-50 font-semibold">
+            <td class="py-2 px-4" colspan="2">Total</td>
+            <td class="py-2 px-4 text-right text-amber-800">₱{{ total|floatformat:2 }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- Customer Info (auto-filled) -->
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold text-gray-800 mb-3">Customer Information</h2>
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+      <p><strong>Name:</strong> {{ user.get_full_name|default:user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      {% if profile %}
+        <p><strong>Contact:</strong> {{ profile.phone }}</p>
+        <p><strong>Address:</strong> {{ profile.barangay }}, {{ profile.municipality }}, {{ profile.province }}</p>
+      {% else %}
+        <p class="text-red-500">No profile info found. <a href="#" class="text-blue-600 underline">Update Profile</a></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Payment Options -->
+  <form method="POST" id="checkoutForm">
+    {% csrf_token %}
+    <div class="mb-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">Payment Method</h2>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <button type="button" id="gcashBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg transition">
+          Pay via GCash
+        </button>
+        <button type="submit" name="payment_method" value="cod" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white py-3 px-4 rounded-lg transition">
+          Cash on Delivery
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Modal for GCash demo -->
+<div id="gcashModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+  <div class="bg-white p-6 rounded-xl shadow-xl max-w-sm w-full text-center">
+    <h2 class="text-2xl font-bold text-amber-800 mb-4">GCash Payment (Demo)</h2>
+    <p class="text-gray-600 mb-4">This is just a demo. In a real setup, this would connect to the GCash payment gateway.</p>
+    <button id="closeModal" class="bg-amber-700 hover:bg-amber-800 text-white py-2 px-4 rounded-lg">Close</button>
+  </div>
+</div>
+
+<script>
+  // JavaScript for GCash demo modal
+  const gcashBtn = document.getElementById('gcashBtn');
+  const modal = document.getElementById('gcashModal');
+  const closeModal = document.getElementById('closeModal');
+
+  gcashBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+  closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+</script>
+{% endblock %}

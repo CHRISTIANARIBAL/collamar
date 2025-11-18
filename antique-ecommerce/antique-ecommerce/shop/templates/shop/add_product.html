@@ -1,0 +1,57 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Add Product | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8 max-w-2xl mx-auto bg-white rounded-xl shadow-lg">
+  <h1 class="text-2xl font-bold text-amber-800 mb-6">➕ Add New Product</h1>
+  
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Product Name</label>
+      <input type="text" name="name" required class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-amber-500">
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Description</label>
+      <textarea name="description" rows="3" class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-amber-500"></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Price</label>
+      <input type="number" name="price" step="0.01" required class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-amber-500">
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Stock</label>
+      <input type="number" name="stock" min="0" required class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-amber-500">
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Product Image</label>
+      <input type="file" name="image" class="w-full border border-gray-300 p-2 rounded-md">
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-semibold mb-1">Select Existing Category</label>
+      <select name="category" class="w-full border border-gray-300 p-2 rounded-md">
+        <option value="">-- Select Category --</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-6">
+      <label class="block font-semibold mb-1">Or Add New Category</label>
+      <input type="text" name="new_category" placeholder="Enter new category name" class="w-full border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-amber-500">
+    </div>
+
+    <div class="flex items-center">
+      <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg">Save</button>
+      <a href="{% url 'admin_products' %}" class="ml-3 text-gray-600 hover:underline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

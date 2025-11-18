@@ -1,0 +1,17 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Delete Category | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8 max-w-lg mx-auto bg-white rounded-xl shadow-lg text-center">
+  <h1 class="text-2xl font-bold text-red-700 mb-4">⚠️ Delete Category</h1>
+  <p class="text-gray-700 mb-6">
+    Are you sure you want to delete the category 
+    <span class="font-semibold text-amber-800">"{{ category.name }}"</span>?
+  </p>
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">Yes, Delete</button>
+    <a href="{% url 'admin_categories' %}" class="ml-3 bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded-lg">Cancel</a>
+  </form>
+</div>
+{% endblock %}

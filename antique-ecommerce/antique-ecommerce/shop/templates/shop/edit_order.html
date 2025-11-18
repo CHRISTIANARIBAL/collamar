@@ -1,0 +1,52 @@
+{% extends 'shop/admin_base.html' %}
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-lg">
+    <h2 class="text-3xl font-semibold text-gray-800 mb-6 text-center">
+      ✏️ Edit Order #{{ order.id }}
+    </h2>
+    
+    <form method="POST" class="space-y-5">
+      {% csrf_token %}
+      
+      <!-- Delivery Date Field with Calendar -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Delivery Date</label>
+        <input 
+          type="date" 
+          name="delivery_date" 
+          value="{{ order.delivery_date|date:'Y-m-d' }}" 
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        >
+      </div>
+
+      <!-- Status Dropdown -->
+      <div>
+        <label class="block text-gray-700 font-medium mb-1">Status</label>
+        <select 
+          name="status" 
+          class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        >
+          <option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+          <option value="Out for Delivery" {% if order.status == "Out for Delivery" %}selected{% endif %}>Out for Delivery</option>
+          <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+          <option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="mt-6 flex justify-between items-center">
+        <a href="{% url 'admin_dashboard' %}" class="text-gray-500 hover:underline">
+          ← Back to Dashboard
+        </a>
+        <button type="submit"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg transition-all">
+          💾 Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

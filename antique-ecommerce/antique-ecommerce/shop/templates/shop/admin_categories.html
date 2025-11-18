@@ -1,0 +1,47 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Manage Categories | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8">
+  <div class="max-w-2xl mx-auto bg-white/80 backdrop-blur-md rounded-xl shadow-lg p-8">
+    <h1 class="text-3xl font-bold text-amber-800 mb-6">🏷 Manage Categories</h1>
+
+    <!-- Add New Category -->
+    <form method="POST" class="mb-6">
+      {% csrf_token %}
+      <div class="flex gap-3">
+        <input type="text" name="new_category" placeholder="Enter new category name"
+               class="flex-1 border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-amber-500" required>
+        <button type="submit"
+                class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg shadow-md">
+          ➕ Add
+        </button>
+      </div>
+    </form>
+
+    <!-- List of Categories -->
+<!-- List of Categories -->
+<div class="bg-amber-50 rounded-lg p-4 border border-amber-200">
+  <h2 class="text-xl font-semibold text-amber-800 mb-4">📂 Existing Categories</h2>
+  {% if categories %}
+    <ul class="space-y-2">
+      {% for cat in categories %}
+        <li class="bg-white rounded-lg shadow p-3 flex justify-between items-center">
+          <span class="font-medium text-amber-700">{{ cat.name }}</span>
+          <div class="space-x-2">
+            <a href="{% url 'edit_category' cat.id %}" 
+               class="text-blue-600 hover:text-blue-800 font-medium">✏️ Edit</a>
+            <a href="{% url 'delete_category' cat.id %}" 
+               class="text-red-600 hover:text-red-800 font-medium">🗑 Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-gray-500 italic">No categories yet.</p>
+  {% endif %}
+</div>
+
+  </div>
+</div>
+{% endblock %}

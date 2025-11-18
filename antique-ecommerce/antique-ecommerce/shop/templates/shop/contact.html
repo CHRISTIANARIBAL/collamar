@@ -1,0 +1,166 @@
+{% extends "shop/base.html" %}
+{% block title %}Contact — AntiqueHub{% endblock %}
+
+{% block content %}
+<style>
+  /* Tiny local styles for the contact page */
+  .glow-hover:hover {
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.18), 0 4px 10px rgba(245, 158, 11, 0.08);
+    transform: translateY(-6px) scale(1.02);
+  }
+
+  .pulse {
+    animation: pulse 2.8s infinite;
+  }
+  @keyframes pulse {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-4px) scale(1.01); opacity: 0.95; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  /* subtle page accent */
+  .accent {
+    background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(236,72,153,0.04));
+    border-radius: 16px;
+  }
+
+  /* responsive form widths */
+  @media (min-width: 768px) {
+    .form-grid { grid-template-columns: 1fr 380px; gap: 2.5rem; }
+  }
+</style>
+
+<section class="min-h-screen py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10">
+      <h1 class="text-5xl font-extrabold text-amber-900 drop-shadow-lg">Get in Touch</h1>
+      <p class="mt-3 text-gray-700 max-w-2xl mx-auto">
+        Questions, commissions, or collabs — we're love to hear from you. Reach Us on social or send a message below.
+      </p>
+    </div>
+
+    <div class="grid form-grid gap-8">
+      <!-- LEFT: Contact form -->
+      <div class="accent p-8 shadow-lg">
+        <h2 class="text-2xl font-semibold mb-4">Send a message</h2>
+        {% if messages %}
+        <div>
+            {% for message in messages %}
+            <div class="p-3 mb-3 rounded-lg text-white {% if message.tags == 'success' %}bg-green-500{% else %}bg-red-500{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <p class="text-sm text-gray-600 mb-6">Fill the form and your default mail client will open to send the message. Alternatively use the social links on the right.</p>
+
+        <form method="post" action="{% url 'contact' %}" class="space-y-4">
+            {% csrf_token %}
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Your name</label>
+            <input id="name" name="name" required class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-300" placeholder="Your full name">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Your email</label>
+            <input id="email" name="email" type="email" required class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-300" placeholder="your gmail@gmail.com">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+            <input id="subject" name="subject" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-300" placeholder="What is this about?">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+            <textarea id="message" name="message" rows="6" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-300" placeholder="Write your message..."></textarea>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button type="submit" class="bg-amber-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-amber-700 transition-all shadow-md glow-hover">
+              Send via Email
+            </button>
+
+            <button type="button" id="clearBtn" class="px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition">
+              Clear
+            </button>
+
+            <div id="formNotice" class="ml-auto text-sm text-green-600 hidden">Opened mail client — please send to complete.</div>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- RIGHT: Social links -->
+      <aside class="flex flex-col gap-6 items-stretch">
+        <div class="bg-white/90 p-6 rounded-2xl shadow-lg text-center">
+          <h3 class="text-xl font-semibold mb-2">Quick contact</h3>
+          <p class="text-sm text-gray-600 mb-4">Prefer social? Tap any icon below to open.</p>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Gmail -->
+            <a href="https://mail.google.com/mail/?view=cm&to=salardawhyzl17@gmail.com" target="_blank" class="flex items-center justify-center gap-3 p-3 rounded-lg accent hover:scale-105 transition transform">
+              <!-- SVG mail icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-none">
+                <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75z" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 6.75L12 13 3 6.75" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="text-left">
+                <div class="font-semibold text-amber-800">Gmail</div>
+                <div class="text-xs text-gray-600">salardawhyzl17</div>
+              </div>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://facebook.com/whyzl.salarda.16" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 p-3 rounded-lg bg-gradient-to-r from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-none">
+                <path d="M9 8H7v3h2v9h3v-9h2.5l.5-3H12V6.5c0-.7.3-1.5 1.5-1.5H15V2.1C14.2 2 12.9 2 11.7 2c-2.4 0-4 1.4-4 4v2z" fill="#1877F2"/>
+              </svg>
+              <div class="text-left">
+                <div class="font-semibold text-amber-800">Facebook</div>
+                <div class="text-xs text-gray-600">/whyzl.salarda.16</div>
+              </div>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@whyzl05?_r=1&_t=ZS-91DgnMmIosy" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 p-3 rounded-lg bg-black text-white hover:opacity-90 transition">
+              <!-- simplified TikTok mark -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-none">
+                <path d="M14.5 6v6.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 8.5V6h-2.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="text-left">
+                <div class="font-semibold text-amber-800">TikTok</div>
+                <div class="text-xs text-gray-600">@whyzl05</div>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/whyzl.salarda?igsh=ZnExdmMxbTk0OG9k" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 p-3 rounded-lg bg-gradient-to-r from-pink-50 to-pink-100 hover:from-pink-100 hover:to-pink-200 transition">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="#E1306C" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="3" stroke="#E1306C" stroke-width="1.2"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="#E1306C"/>
+              </svg>
+              <div class="text-left">
+                <div class="font-semibold text-amber-800">Instagram</div>
+                <div class="text-xs text-gray-600">@whyzl.salarda</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Small profile / extra -->
+        <div class="bg-white/90 p-6 rounded-2xl shadow-lg text-center">
+          <h3 class="text-lg font-semibold mb-2">Office Hours</h3>
+          <p class="text-sm text-gray-600">Mon – Sat • 9:00 AM – 6:00 PM</p>
+          <div class="mt-4">
+            <a href="{% url 'index' %}" class="text-sm text-amber-700 hover:underline">Back to home</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "shop/admin_base.html" %}
+{% block title %}Manage Orders | AntiqueHub{% endblock %}
+
+{% block content %}
+<div class="p-8 space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-amber-800">📦 Manage Orders</h1>
+    <p class="text-gray-500">All customer orders overview</p>
+  </div>
+
+  <div class="bg-white/90 backdrop-blur-md rounded-xl shadow-lg p-6 overflow-x-auto">
+    <table class="min-w-full table-auto border-collapse">
+      <thead>
+        <tr class="bg-amber-100 text-amber-800 text-left">
+          <th class="p-3">Customer</th>
+          <th class="p-3">Items</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Delivery Date</th>
+          <th class="p-3">Total</th>
+          <th class="p-3">Date Ordered</th>
+          <th class="p-3 text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for order in orders %}
+        <tr class="border-b hover:bg-amber-50 transition">
+          <!-- Customer -->
+          <td class="p-3">
+            {% if order.user %}
+              <span class="font-semibold text-gray-800">{{ order.user.username }}</span>
+            {% else %}
+              <span class="text-gray-400 italic">Guest</span>
+            {% endif %}
+          </td>
+
+          <!-- Ordered Items -->
+          <td class="p-3 align-top">
+            <details class="group">
+              <summary class="cursor-pointer text-amber-700 font-medium hover:text-amber-500">
+                View Items ({{ order.items.count }})
+              </summary>
+              <ul class="mt-2 ml-4 space-y-1 text-sm text-gray-700">
+                {% for item in order.items.all %}
+                <li class="border-l-4 border-amber-400 pl-2">
+                  <span class="font-semibold">{{ item.product.name }}</span><br>
+                  <span class="text-gray-500 text-xs block">₱{{ item.product.price }} × {{ item.quantity }}</span>
+                  <span class="text-gray-600 text-xs italic">{{ item.product.description|truncatechars:50 }}</span>
+                </li>
+                {% empty %}
+                <li class="text-gray-400 italic">No items</li>
+                {% endfor %}
+              </ul>
+            </details>
+          </td>
+
+          <!-- Status -->
+          <td class="p-3">
+            <form method="POST" action="{% url 'update_order_status' order.id %}">
+              {% csrf_token %}
+              <select 
+                name="status"
+                class="border border-gray-300 rounded-lg text-sm p-1 focus:ring-2 focus:ring-amber-400"
+                onchange="this.form.submit()"
+              >
+                <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Delivered" {% if order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+            </form>
+          </td>
+
+          <!-- Delivery Date -->
+          <td class="p-3">
+            <form method="POST" action="{% url 'update_order_date' order.id %}">
+              {% csrf_token %}
+              <input 
+                type="date" 
+                name="delivery_date"
+                value="{{ order.delivery_date|date:'Y-m-d' }}"
+                class="border border-gray-300 rounded-lg text-sm p-1 w-40 focus:ring-2 focus:ring-amber-400 cursor-pointer"
+                onchange="this.form.submit()"
+              />
+            </form>
+          </td>
+
+          <!-- Total -->
+          <td class="p-3 font-semibold text-amber-700">₱{{ order.total_price }}</td>
+
+          <!-- Date Ordered -->
+          <td class="p-3 text-gray-600">{{ order.date_ordered|date:"M d, Y - g:i a" }}</td>
+
+          <!-- Delete -->
+          <td class="p-3 text-center">
+            <form method="POST" action="{% url 'delete_order' order.id %}" onsubmit="return confirm('Are you sure you want to delete this order?');">
+              {% csrf_token %}
+              <button 
+                type="submit"
+                class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-1 rounded-lg shadow transition"
+              >
+                Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center p-6 text-gray-500">No orders found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

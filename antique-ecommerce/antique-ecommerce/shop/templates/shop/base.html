@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}AntiqueHub{% endblock %}</title>
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Framer Motion style animation polyfill -->
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.7s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100 min-h-screen text-gray-800 flex flex-col">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white/70 backdrop-blur-lg shadow-md sticky top-0 z-50 fade-in">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="{% url 'index' %}" class="text-3xl font-extrabold text-amber-700 tracking-wide hover:scale-105 transition-all duration-300">
+        🏺 Antique<span class="text-amber-500">-Hub-PH</span>
+      </a>
+
+      <ul class="flex space-x-6 font-medium">
+        <li>
+          <a href="{% url 'shop' %}" class="hover:text-amber-600 transition-all duration-300 hover:underline">Shop</a>
+        </li>
+        <li>
+          <a href="{% url 'cart' %}" class="hover:text-amber-600 transition-all duration-300 hover:underline">Cart</a>
+        </li>
+         <li>
+          <a href="{% url 'contact' %}" class="hover:text-amber-600 transition-all duration-300 hover:underline">Contact</a>
+        </li>
+
+{% if user.is_authenticated %}
+  <li>
+    <a href="{% url 'order_tracking' %}" class="hover:text-amber-600 transition-all duration-300 hover:underline">Orders</a>
+  </li>
+  <li>
+    <a href="{% url 'order_history' %}" class="hover:text-amber-600 transition-all duration-300 hover:underline">Order History</a>
+  </li>
+
+  <!-- Profile Dropdown -->
+  <li class="relative group">
+    <button class="flex items-center space-x-2 hover:text-amber-600 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-amber-700">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0zM4.5 19.5a8.25 8.25 0 1 1 15 0v.75H4.5v-.75z" />
+      </svg>
+      <span>{{ user.username }}</span>
+    </button>
+
+    <!-- Dropdown -->
+    <div class="absolute right-0 mt-0 w-48 bg-white border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transform scale-95 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-300">
+      <a href="{% url 'profile' %}" class="block px-4 py-2 text-sm hover:bg-amber-100 text-gray-700">Manage Profile</a>
+      <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-100">Logout</a>
+    </div>
+  </li>
+{% else %}
+  <li><a href="{% url 'login' %}" class="text-blue-600 hover:text-blue-800 transition">Login</a></li>
+  <li><a href="{% url 'signup' %}" class="bg-amber-500 text-white px-3 py-1 rounded-lg shadow hover:bg-amber-600 transition-all">Sign Up</a></li>
+{% endif %}
+
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl mx-auto w-full p-8 fade-in">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/80 backdrop-blur-md mt-auto text-center py-6 shadow-inner fade-in">
+    <p class="text-sm text-gray-600">
+      © 2025 <span class="text-amber-600 font-semibold">AntiqueHub</span>. All rights reserved.
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-amber-100 via-pink-100 to-yellow-100 flex items-center justify-center py-10">
+
+  <!-- Subtle texture overlay -->
+  <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/white-wall-3.png')] opacity-20"></div>
+
+  <form method="POST" class="relative bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl w-[420px] border border-amber-200 animate-fadeIn overflow-y-auto max-h-[90vh]">
+    {% csrf_token %}
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div class="text-5xl mb-2">🪔</div>
+      <h2 class="text-2xl font-extrabold text-amber-900 drop-shadow">Create Account</h2>
+      <p class="text-sm text-amber-700">Join our Antique Collection family</p>
+    </div>
+
+    <!-- Username -->
+    <div class="mb-3">
+      <input type="text" name="username" placeholder="Username" required
+        class="w-full p-3 rounded-lg border border-amber-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all duration-200">
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <input type="password" name="password" placeholder="Password" required
+        class="w-full p-3 rounded-lg border border-amber-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all duration-200">
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="mb-3">
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required
+        class="w-full p-3 rounded-lg border border-amber-300 focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all duration-200">
+    </div>
+
+    <!-- Phone Number -->
+    <div class="flex items-center mb-3">
+      <span class="bg-amber-100 text-amber-800 px-3 py-3 border border-amber-300 rounded-l-lg font-semibold">+63</span>
+      <input type="text" name="phone" maxlength="11" pattern="\d{11}" placeholder="9XXXXXXXXX" required
+        class="w-full p-3 border border-amber-300 rounded-r-lg focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all duration-200">
+    </div>
+
+    <!-- Location Dropdowns -->
+    <label class="block mb-1 text-amber-900 font-medium">Province</label>
+    <select id="province" name="province" required
+      class="w-full mb-3 p-3 border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+      <option value="">Select Province</option>
+      <option value="Zamboanga del Sur">Zamboanga del Sur</option>
+    </select>
+
+    <label class="block mb-1 text-amber-900 font-medium">Municipality</label>
+    <select id="municipality" name="municipality" required
+      class="w-full mb-3 p-3 border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+      <option value="">Select Municipality</option>
+    </select>
+
+    <label class="block mb-1 text-amber-900 font-medium">Barangay</label>
+    <select id="barangay" name="barangay" required
+      class="w-full mb-6 p-3 border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500">
+      <option value="">Select Barangay</option>
+    </select>
+
+    <!-- Button -->
+    <button type="submit"
+      class="w-full py-3 rounded-lg font-semibold text-white bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">
+      ✨ Sign Up
+    </button>
+
+    <!-- Login link -->
+    <p class="text-center mt-6 text-sm text-gray-700">
+      Already have an account?
+      <a href="{% url 'login' %}" class="text-amber-700 font-semibold hover:underline hover:text-amber-800">Login here</a>
+    </p>
+  </form>
+
+  <!-- Cascading Dropdown Script -->
+  <script>
+    const municipalities = {
+      "Zamboanga del Sur": ["Aurora", "Molave", "Pagadian City", "Ramon Magsaysay"]
+    };
+
+    const barangays = {
+      "Aurora": ["Kahayagan", "Monte Alegre", "Commonwealth"],
+      "Molave": ["Simata", "Blancia", "Culo"],
+      "Pagadian City": ["Balangasan", "Sta. Lucia", "San Pedro"],
+      "Ramon Magsaysay": ["Bobongan", "Kanyangan", "Sapa Anding"]
+    };
+
+    const provinceSelect = document.getElementById("province");
+    const municipalitySelect = document.getElementById("municipality");
+    const barangaySelect = document.getElementById("barangay");
+
+    provinceSelect.addEventListener("change", function() {
+      municipalitySelect.innerHTML = '<option value="">Select Municipality</option>';
+      barangaySelect.innerHTML = '<option value="">Select Barangay</option>';
+      const selectedProvince = this.value;
+      if (selectedProvince && municipalities[selectedProvince]) {
+        municipalities[selectedProvince].forEach(muni => {
+          const opt = document.createElement("option");
+          opt.value = muni;
+          opt.textContent = muni;
+          municipalitySelect.appendChild(opt);
+        });
+      }
+    });
+
+    municipalitySelect.addEventListener("change", function() {
+      barangaySelect.innerHTML = '<option value="">Select Barangay</option>';
+      const selectedMunicipality = this.value;
+      if (selectedMunicipality && barangays[selectedMunicipality]) {
+        barangays[selectedMunicipality].forEach(brgy => {
+          const opt = document.createElement("option");
+          opt.value = brgy;
+          opt.textContent = brgy;
+          barangaySelect.appendChild(opt);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
